@@ -11,7 +11,7 @@
           <a href="{{ .RelPermalink }}">
             <span class="date">{{ .Date.Format "02.01.2006" }}</span>
             <h3 style="margin:.3rem 0 .3rem">{{ .Title }}</h3>
-            <p style="color:var(--muted);margin:0">{{ .Description | default .Summary | plainify | truncate 140 }}</p>
+            <p style="color:var(--gray);margin:0">{{ .Description | default .Summary | plainify | truncate 140 }}</p>
           </a>
         </li>
       {{ end }}

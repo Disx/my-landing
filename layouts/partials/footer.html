@@ -1,7 +1,10 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <div class="mono" style="color:var(--text)">office-admin<b style="color:var(--accent)">.by</b></div>
+      <a class="brand brand--footer" href="{{ "/" | relURL }}">
+        <img src="{{ "img/logo-mark.svg" | relURL }}" alt="" height="28">
+        <span>office-admin</span>
+      </a>
       <p>{{ .Site.Params.businessName }} – {{ .Site.Params.tagline }}{{ with .Site.Params.city }}, {{ . }}{{ end }}.</p>
       <p>© <span id="year">2026</span> {{ .Site.Params.businessName }}</p>
     </div>
@@ -23,7 +26,7 @@
 </footer>
 
 <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-  <button id="contactButton" style="background-color: var(--accent); color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 30px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">💬</button>
+  <button id="contactButton" style="background-color: var(--accent); color: var(--ink); border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 30px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">💬</button>
   <div id="contactMenu" style="display: none; position: absolute; bottom: 70px; right: 0; background-color: white; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 10px; width: 200px;">
     <a href="tel:+375296405719" data-ym-goal="contact_call" style="display: flex; align-items: center; padding: 10px; text-decoration: none; color: #333; border-bottom: 1px solid #eee;">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 24px; height: 24px; margin-right: 10px; fill: #333;"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C240.8 337.7 174.3 271.2 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg> Позвонить
