@@ -7,24 +7,37 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.150.0
     steps:
+      - name: Install Hugo CLI
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+
       - uses: actions/checkout@v4
         with:
+          submodules: recursive
           fetch-depth: 2
 
-      - uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
-
       - name: Build
-        id: build
-        run: hugo --minify
+        shell: bash
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify 2>&1 | tee build.log
 
       - name: Notify n8n on failure
         if: failure()
+        env:
+          WEBHOOK: ${{ secrets.N8N_BUILD_FAIL_WEBHOOK }}
         run: |
-          CHANGED_FILE=$(git diff --name-only HEAD~1 HEAD | grep '^content/' | head -n1)
-          curl -X POST "${{ secrets.N8N_BUILD_FAIL_WEBHOOK }}" \
-            -H "Content-Type: application/json" \
-            -d "{\"sha\": \"${{ github.sha }}\", \"file\": \"$CHANGED_FILE\", \"run_url\": \"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}"
+          FILE=$(grep -oE 'content/[^:" ]+\.md' build.log | head -n1 || true)
+          [ -z "$FILE" ] && FILE=$(git diff --name-only HEAD~1 HEAD | grep '^content/' | head -n1 || true)
+          ERR=$(grep -iE 'error|fail' build.log | head -n 20 || true)
+          jq -n \
+            --arg sha "$GITHUB_SHA" \
+            --arg file "$FILE" \
+            --arg err "$ERR" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{sha:$sha, file:$file, error:$err, run_url:$url}' \
+          | curl -sS -X POST "$WEBHOOK" -H "Content-Type: application/json" -d @-
