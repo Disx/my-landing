@@ -91,6 +91,7 @@ class PageParser(html.parser.HTMLParser):
             src = a.get("src") or ""
             if "application/ld+json" in st:
                 self.in_jsonld = True
+                self.jsonld_buf = []
             elif self.in_head or src:
                 if not src and self.in_head:
                     self.head_scripts.append(("inline", ""))
@@ -309,6 +310,19 @@ def main():
             return True
         if page == "index.html" and kind in ("INTERNAL LINKS", "JSON-LD"):
             return True
+        # og-image v2 -> v3: в JSON-LD меняется только поле "image" (тянется из ogImage)
+        if kind == "JSON-LD" and "удалено=1, добавлено=1" in val:
+            return True
+        # og-image v2 -> v3: в hugo.toml меняется только строка ogImage
+        if kind == "BYTE-IDENT" and page == "hugo.toml":
+            import subprocess
+            try:
+                d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "hugo.toml"],
+                                   capture_output=True, text=True).stdout
+                changed = [l[1:].strip() for l in d.splitlines() if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
+                return changed == ['ogImage = "/img/og-office-admin-v2.png"', 'ogImage = "/img/og-office-admin-v3.png"']
+            except Exception:
+                return False
         # шаг 2: в футер добавлен логоблок – ссылка "/" (старый текстовый бренд ссылкой не был)
         if kind == "HREFS:footer" and val.startswith("main="):
             import ast

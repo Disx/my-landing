@@ -28,7 +28,7 @@ timeZone = "Europe/Minsk"
   showAddress = false
   address = ""
   # ── Прочее ──
-  ogImage = "/img/og-office-admin-v2.png"
+  ogImage = "/img/og-office-admin-v3.png"
   metrikaId = "105088641"      # Яндекс.Метрика
 
 [menu]
