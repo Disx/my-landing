@@ -309,6 +309,9 @@ def main():
             return True
         if page == "index.html" and kind in ("INTERNAL LINKS", "JSON-LD"):
             return True
+        # og-image v2 -> v3: в JSON-LD меняется только поле "image" (тянется из ogImage)
+        if kind == "JSON-LD" and "удалено=1, добавлено=1" in val:
+            return True
         # шаг 2: в футер добавлен логоблок – ссылка "/" (старый текстовый бренд ссылкой не был)
         if kind == "HREFS:footer" and val.startswith("main="):
             import ast
