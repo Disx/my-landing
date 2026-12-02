@@ -11,28 +11,6 @@
         <a class="btn" href="#contact">Оставить заявку</a>
           <a class="btn btn--ghost" href="tel:+{{ .Site.Params.phoneHref }}">{{ .Site.Params.phoneDisplay }}</a>
         </div>
-          <div class="hero-meta">
-            <div class="item"><b>&lt; 1 ч</b>реакция на заявку</div>
-            <div class="item"><b>24/7</b>мониторинг систем</div>
-            <div class="item"><b>10+ лет</b>опыта в IT</div>
-          </div>
-      </div>
-
-      <div class="reveal in">
-        <div class="console" aria-hidden="true">
-          <div class="console-bar">
-            <span class="c r"></span><span class="c y"></span><span class="c g"></span>
-            <span>infra@office: ~</span>
-          </div>
-          <div class="console-body">
-            <div class="row"><span class="svc">servers.service</span><span class="st">running</span></div>
-            <div class="row"><span class="svc">backup.timer</span><span class="st">active</span></div>
-            <div class="row"><span class="svc">network.target</span><span class="st">online</span></div>
-            <div class="row"><span class="svc">security.scan</span><span class="st">passed</span></div>
-            <div class="row"><span class="svc">helpdesk.queue</span><span class="st">resolved</span></div>
-            <div class="prompt">$ <span class="accent">uptime</span> – стабильно<span class="cursor"></span></div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -49,7 +27,6 @@
      <div class="grid grid-3">
       {{ range .Site.Data.services }}
       <a class="card reveal card--link" href="{{ .href }}">
-        <div class="ico">{{ .code }}</div>
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
         <span class="card-cta">Подробнее →</span>
@@ -67,10 +44,10 @@
       <h2>Прозрачный процесс без сюрпризов в счёте</h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="num">01</div><h3>Аудит</h3><p>Бесплатно осматриваем инфраструктуру и фиксируем риски и точки роста.</p></div>
-      <div class="step reveal"><div class="num">02</div><h3>Договор</h3><p>Согласуем объём работ, время реакции и стоимость. Фикс, без скрытых платежей.</p></div>
-      <div class="step reveal"><div class="num">03</div><h3>Обслуживание</h3><p>Решаем заявки, ведём мониторинг и плановое обслуживание, предупреждаем сбои.</p></div>
-      <div class="step reveal"><div class="num">04</div><h3>Отчётность</h3><p>Раз в месяц – понятный отчёт: что сделано, состояние систем, что планируем.</p></div>
+      <div class="step reveal"><h3>Аудит</h3><p>Бесплатно осматриваем инфраструктуру и фиксируем риски и точки роста.</p></div>
+      <div class="step reveal"><h3>Договор</h3><p>Согласуем объём работ, время реакции и стоимость. Фикс, без скрытых платежей.</p></div>
+      <div class="step reveal"><h3>Обслуживание</h3><p>Решаем заявки, ведём мониторинг и плановое обслуживание, предупреждаем сбои.</p></div>
+      <div class="step reveal"><h3>Отчётность</h3><p>Раз в месяц – понятный отчёт: что сделано, состояние систем, что планируем.</p></div>
     </div>
   </div>
 </section>
