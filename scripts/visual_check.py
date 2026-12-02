@@ -225,12 +225,12 @@ def main():
                     page.goto(base + url, wait_until="networkidle")
                     page.wait_for_timeout(700)  # reveal-анимации
                     run_checks(page, pname, vname, failures)
-                    # прокрутка по странице, чтобы IntersectionObserver раскрыл .reveal
+                    # прокрутка по странице (instant, с паузами), чтобы IntersectionObserver раскрыл .reveal
                     page.evaluate("""async () => { await new Promise(res => {
                         let y = 0;
-                        const step = () => { y += 500; window.scrollTo(0, y);
-                            if (y < document.body.scrollHeight) setTimeout(step, 50);
-                            else { window.scrollTo(0, 0); setTimeout(res, 400); } };
+                        const step = () => { y += 700; window.scrollTo({top: y, behavior: 'instant'});
+                            if (y < document.body.scrollHeight) setTimeout(step, 130);
+                            else { window.scrollTo({top: 0, behavior: 'instant'}); setTimeout(res, 300); } };
                         step(); }); }""")
                     page.wait_for_timeout(400)
                     page.screenshot(path=str(OUT / f"{pname}-{vname}-full.png"), full_page=True)
