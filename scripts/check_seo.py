@@ -91,6 +91,7 @@ class PageParser(html.parser.HTMLParser):
             src = a.get("src") or ""
             if "application/ld+json" in st:
                 self.in_jsonld = True
+                self.jsonld_buf = []
             elif self.in_head or src:
                 if not src and self.in_head:
                     self.head_scripts.append(("inline", ""))
