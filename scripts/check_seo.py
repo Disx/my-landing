@@ -319,7 +319,7 @@ def main():
             try:
                 d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "hugo.toml"],
                                    capture_output=True, text=True).stdout
-                changed = [l[1:] for l in d.splitlines() if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
+                changed = [l[1:].strip() for l in d.splitlines() if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
                 return changed == ['ogImage = "/img/og-office-admin-v3.png"', 'ogImage = "/img/og-office-admin-v2.png"']
             except Exception:
                 return False
