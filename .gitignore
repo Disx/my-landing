@@ -9,3 +9,4 @@ CLAUDE.local.md
 *.local.md
 .visual/
 
+__pycache__/
