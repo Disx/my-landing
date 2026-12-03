@@ -24,8 +24,19 @@
             <h2>От автоматизации процессов до обслуживания всей инфраструктуры</h2>
       <p class="lead">Автоматизация малого и среднего бизнеса: снимаем с сотрудников то, что отнимает время, и поддерживаем IT офиса целиком. Можно отдать всё «под ключ» по абонентскому договору или взять отдельную услугу под конкретную задачу.</p>
     </div>
+     <h3 class="sub-head reveal">Веб-системы, SaaS и сайты</h3>
      <div class="grid grid-3">
-      {{ range .Site.Data.services }}
+      {{ range where .Site.Data.services "group" "web" }}
+      <a class="card reveal card--link" href="{{ .href }}">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <span class="card-cta">Подробнее →</span>
+      </a>
+      {{ end }}
+    </div>
+    <h3 class="sub-head reveal">Автоматизация, AI и инструменты</h3>
+    <div class="grid grid-3">
+      {{ range where .Site.Data.services "group" "automation" }}
       <a class="card reveal card--link" href="{{ .href }}">
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
@@ -36,18 +47,29 @@
   </div>
 </section>
 
-<!-- ───────────── КАК РАБОТАЕМ ───────────── -->
-<section id="process">
+<!-- ───────────── СОПУТСТВУЮЩИЕ УСЛУГИ ───────────── -->
+<section id="secondary" class="secondary-area">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Как работаем</span>
-      <h2>Прозрачный процесс без сюрпризов в счёте</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Аудит</h3><p>Бесплатно осматриваем инфраструктуру и фиксируем риски и точки роста.</p></div>
-      <div class="step reveal"><h3>Договор</h3><p>Согласуем объём работ, время реакции и стоимость. Фикс, без скрытых платежей.</p></div>
-      <div class="step reveal"><h3>Обслуживание</h3><p>Решаем заявки, ведём мониторинг и плановое обслуживание, предупреждаем сбои.</p></div>
-      <div class="step reveal"><h3>Отчётность</h3><p>Раз в месяц – понятный отчёт: что сделано, состояние систем, что планируем.</p></div>
+    <h3 class="sub-head reveal">Сопутствующие услуги</h3>
+    <p class="lead secondary-lead reveal">Обслуживание офисной IT-инфраструктуры: серверы, сети, рабочие места, резервные копии и безопасность - по абонентскому договору с отчётностью каждый месяц.</p>
+    <ul class="chips reveal">
+      {{ range where .Site.Data.services "tier" "secondary" }}
+      <li><a class="chip" href="{{ .href }}">{{ .title }}</a></li>
+      {{ end }}
+    </ul>
+
+    <div id="process">
+      <h3 class="sub-head reveal">Абонентское обслуживание: как это устроено</h3>
+      <div class="section-head reveal">
+        <span class="eyebrow">Как работаем</span>
+        <h2>Прозрачный процесс без сюрпризов в счёте</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Аудит</h3><p>Бесплатно осматриваем инфраструктуру и фиксируем риски и точки роста.</p></div>
+        <div class="step reveal"><h3>Договор</h3><p>Согласуем объём работ, время реакции и стоимость. Фикс, без скрытых платежей.</p></div>
+        <div class="step reveal"><h3>Обслуживание</h3><p>Решаем заявки, ведём мониторинг и плановое обслуживание, предупреждаем сбои.</p></div>
+        <div class="step reveal"><h3>Отчётность</h3><p>Раз в месяц – понятный отчёт: что сделано, состояние систем, что планируем.</p></div>
+      </div>
     </div>
   </div>
 </section>
