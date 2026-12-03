@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / ".visual"
 
-VIEWPORTS = {"1440x900": (1440, 900), "390x844": (390, 844), "360x740": (360, 740)}
+VIEWPORTS = {"1440x900": (1440, 900), "768x1024": (768, 1024), "390x844": (390, 844), "360x740": (360, 740)}
 
 EXTERNAL_HOSTS_BAD = ("fonts.googleapis.com", "fonts.gstatic.com", "cdn.", "unpkg", "jsdelivr", "cdnjs")
 
@@ -235,6 +235,16 @@ def main():
                     page.wait_for_timeout(400)
                     page.screenshot(path=str(OUT / f"{pname}-{vname}-full.png"), full_page=True)
                     page.screenshot(path=str(OUT / f"{pname}-{vname}-fold.png"))
+                    # скрин секции услуг (для ревью макета)
+                    if pname == "home":
+                        try:
+                            sec = page.query_selector("#uslugi")
+                            box = sec.bounding_box()
+                            if box:
+                                page.screenshot(path=str(OUT / f"services-{vname}.png"),
+                                                clip={"x": 0, "y": box["y"], "width": w, "height": min(box["height"], 3000)})
+                        except Exception:
+                            pass
                     # битые картинки
                     broken = page.evaluate("""() => [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src)""")
                     for b in broken:

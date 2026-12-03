@@ -5,6 +5,7 @@ Usage: python3 scripts/check_seo.py [--hugo /path/to/hugo]
 """
 import argparse
 import ast
+import re
 import html.parser
 import json
 import os
@@ -324,11 +325,17 @@ def main():
             return True
         # og-image v2 -> v3: в hugo.toml меняется только строка ogImage
         if kind == "BYTE-IDENT" and page == "data/services.yaml":
-            # positioning: добавлены поля tier и group (существующие поля и значения не менялись)
+            # positioning: добавлены tier/group; services-layout: изменены только значения group
             d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "data/services.yaml"],
                                capture_output=True, text=True).stdout
             removed = [l[1:].strip() for l in d.splitlines() if l.startswith("-") and not l.startswith("---")]
-            return removed == []  # ничего не удалено – только добавления
+            added = [l[1:].strip() for l in d.splitlines() if l.startswith("+") and not l.startswith("+++")]
+            if removed == []:  # positioning: только добавления
+                return True
+            # services-layout: удалены только строки group: "web", добавлены только строки group:
+            import re
+            gr = re.compile(r'^group: "[a-z]+"$')
+            return all(gr.match(x) for x in removed) and all(gr.match(x) for x in added) and len(removed) == len(added)
         if kind == "BYTE-IDENT" and page == "hugo.toml":
             try:
                 d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "hugo.toml"],
