@@ -239,10 +239,7 @@ def main():
                     if pname == "home":
                         try:
                             sec = page.query_selector("#uslugi")
-                            box = sec.bounding_box()
-                            if box:
-                                page.screenshot(path=str(OUT / f"services-{vname}.png"),
-                                                clip={"x": 0, "y": box["y"], "width": w, "height": min(box["height"], 3000)})
+                            sec.screenshot(path=str(OUT / f"services-{vname}.png"))
                         except Exception:
                             pass
                     # битые картинки
