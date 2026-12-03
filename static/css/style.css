@@ -307,6 +307,8 @@ section:first-of-type { border-top: 0; }
 @media (max-width: 860px) {
   .hero-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
   .grid-3, .steps { grid-template-columns: 1fr 1fr; }
+  /* группы по 3 карточки: последняя занимает обе колонки – без пустых ячеек */
+  .grid-3 > .card:nth-child(3) { grid-column: 1 / -1; }
   .checks { grid-template-columns: 1fr; }
   .nav { position: fixed; inset: 64px 0 auto 0; flex-direction: column; background: var(--surface); padding: 16px 24px; border-bottom: 1px solid var(--line); gap: 1rem; transform: translateY(-150%); transition: transform .25s ease; }
   .nav.open { transform: none; }

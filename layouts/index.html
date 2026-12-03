@@ -21,12 +21,12 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Услуги</span>
-            <h2>От автоматизации процессов до обслуживания всей инфраструктуры</h2>
-      <p class="lead">Автоматизация малого и среднего бизнеса: снимаем с сотрудников то, что отнимает время, и поддерживаем IT офиса целиком. Можно отдать всё «под ключ» по абонентскому договору или взять отдельную услугу под конкретную задачу.</p>
+      <h2>Разработка систем, автоматизация и AI-инструменты для вашего бизнеса</h2>
+      <p class="lead">Разрабатываем системы управления, автоматизируем рутину и подключаем AI там, где это даёт результат. Можно заказать систему под ключ или начать с небольшого пилота на одном процессе. Серверы, сети, бэкапы и поддержка рабочих мест – в блоке «Сопутствующие услуги» ниже.</p>
     </div>
-     <h3 class="sub-head reveal">Веб-системы, SaaS и сайты</h3>
+     <h3 class="sub-head reveal">Системы управления и SaaS</h3>
      <div class="grid grid-3">
-      {{ range where .Site.Data.services "group" "web" }}
+      {{ range where .Site.Data.services "group" "systems" }}
       <a class="card reveal card--link" href="{{ .href }}">
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
@@ -34,9 +34,19 @@
       </a>
       {{ end }}
     </div>
-    <h3 class="sub-head reveal">Автоматизация, AI и инструменты</h3>
+    <h3 class="sub-head reveal">Автоматизация и AI</h3>
     <div class="grid grid-3">
       {{ range where .Site.Data.services "group" "automation" }}
+      <a class="card reveal card--link" href="{{ .href }}">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <span class="card-cta">Подробнее →</span>
+      </a>
+      {{ end }}
+    </div>
+    <h3 class="sub-head reveal">Боты, сайты и инструменты</h3>
+    <div class="grid grid-3">
+      {{ range where .Site.Data.services "group" "tools" }}
       <a class="card reveal card--link" href="{{ .href }}">
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
@@ -51,7 +61,8 @@
 <section id="secondary" class="secondary-area">
   <div class="wrap">
     <h3 class="sub-head reveal">Сопутствующие услуги</h3>
-    <p class="lead secondary-lead reveal">Обслуживание офисной IT-инфраструктуры: серверы, сети, рабочие места, резервные копии и безопасность - по абонентскому договору с отчётностью каждый месяц.</p>
+    <h3 class="sub-head reveal">От автоматизации процессов до обслуживания всей инфраструктуры</h3>
+    <p class="lead secondary-lead reveal">Автоматизация малого и среднего бизнеса: снимаем с сотрудников то, что отнимает время, и поддерживаем IT офиса целиком. Можно отдать всё «под ключ» по абонентскому договору или взять отдельную услугу под конкретную задачу.</p>
     <ul class="chips reveal">
       {{ range where .Site.Data.services "tier" "secondary" }}
       <li><a class="chip" href="{{ .href }}">{{ .title }}</a></li>
