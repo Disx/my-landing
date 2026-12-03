@@ -35,8 +35,7 @@
   topic: data-backup
 
 # server-maintenance (серверы)
-- slug: 2026-11-20-svoy-server-ili-oblako-vybor-dlya-biznesa
-  topic: server-maintenance
+# - 2026-11-20-svoy-server-ili-oblako-vybor-dlya-biznesa: по решению владельца остаётся в основных статьях
 
 # office-wifi-setup (сети и Wi-Fi)
 - slug: 2026-09-15-ofisnyy-wi-fi-stabilnaya-set-bez-golovnoy-boli
