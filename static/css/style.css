@@ -175,7 +175,7 @@ section:first-of-type { border-top: 0; }
 /* ---------- hero ---------- */
 .hero { padding: 96px 0 104px; border-top: 0; }
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 0; align-items: start; }
-.hero h1 { max-width: 19ch; }
+.hero h1 { max-width: 24ch; text-wrap: balance; }
 .hero p.lead { margin-bottom: 2rem; }
 .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; }
 
@@ -296,7 +296,8 @@ section:first-of-type { border-top: 0; }
   .nav-toggle { display: inline-block; }
   section { padding: 64px 0; }
   .hero { padding: 48px 0 72px; }
-  .hero h1 { max-width: none; }
+  /* крупнее 2.1rem: чтобы «IT-услуги» не рвалась по дефису (2.1rem даёт строку «автоматизация и IT-») */
+  .hero h1 { max-width: none; font-size: 2.2rem; }
   .hero p.lead { margin-bottom: 1.4rem; }
   .eyebrow { margin-bottom: .6rem; }
 }
