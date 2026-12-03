@@ -332,7 +332,12 @@ def main():
                 rb = ast.literal_eval(right[len("redesign="):])
             except Exception:
                 return False
-            return set(rb) - set(ma) == {"/"} and not (set(ma) - set(rb))
+            if set(rb) - set(ma) == {"/"} and not (set(ma) - set(rb)):
+                return True
+            # positioning: в футере 4 сопутствующие ссылки заменены на 4 основные
+            old_links = {"/business-support/", "/office-wifi-setup/", "/server-maintenance/", "/data-backup/"}
+            new_links = {"/service-management-system/", "/n8n-automation/", "/ai-agents/", "/telegram-bots/"}
+            return set(ma) - set(rb) <= old_links and set(rb) - set(ma) <= new_links
         # шаг 1: внешние Google Fonts (JetBrains Mono) заменены локальными preload
         if kind == "HEAD LINKS":
             import ast
