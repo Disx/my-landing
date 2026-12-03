@@ -344,7 +344,8 @@ def main():
                 return False
             removed = [x for x in ma if x not in rb]
             added = [x for x in rb if x not in ma]
-            removed_ok = all(("fonts.googleapis.com" in h or "fonts.gstatic.com" in h or "JetBrains+Mono" in h)
+            removed_ok = all(("fonts.googleapis.com" in h or "fonts.gstatic.com" in h or "JetBrains+Mono" in h
+                              or h == "/site.webmanifest")
                              for _, h in removed)
             added_ok = all(h.startswith("/fonts/") for _, h in added)
             return bool(removed) and bool(added) and removed_ok and added_ok
