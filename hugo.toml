@@ -1,6 +1,6 @@
 baseURL = "https://office-admin.by/"
 languageCode = "ru-by"
-title = "Office-Admin – разработка систем управления бизнесом, автоматизация, IT в Минске"
+title = "Office-Admin – разработка систем управления бизнесом, автоматизация, AI в Минске"
 enableRobotsTXT = false   # robots.txt отдаём свой из static/
 disableKinds = ["taxonomy", "term"]
 enableGitInfo = true
@@ -17,7 +17,7 @@ timeZone = "Europe/Minsk"
   # ── Контакты и реквизиты – ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ ──
   businessName = "Office-Admin"
   tagline = "разработка систем управления, автоматизация и IT-обслуживание"
-  description = "Кастомная разработка систем управления бизнесом на территории заказчика, автоматизация процессов, SaaS и IT-обслуживание для бизнеса в Минске."  
+  description = "Кастомная разработка систем управления бизнесом на территории заказчика, автоматизация процессов, AI-агенты, SaaS и сопутствующие IT-услуги для бизнеса в Минске."  
   phoneDisplay = "+375 (29) 640-57-19"
   phoneHref = "375296405719"   # без + – шаблон добавит его сам
   email = "info@office-admin.by"
