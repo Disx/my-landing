@@ -312,6 +312,13 @@ def main():
             return True
         if page == "index.html" and kind in ("INTERNAL LINKS", "JSON-LD"):
             return True
+        # seo-shift: новые search-facing тексты главной
+        if page == "index.html" and kind == "TITLE":
+            return val.endswith("redesign='Системы управления бизнесом, автоматизация и AI-агенты в Минске'")
+        if page == "index.html" and kind == "DESCRIPTION":
+            return val.endswith("redesign='Разработка систем управления бизнесом и автоматизация процессов в Минске: заявки, учёт, документы, отчёты. AI-агенты, Telegram-боты, SaaS и сайты. Также серверы, сети и бэкапы.'")
+        if page == "index.html" and kind == "H1":
+            return val.endswith("redesign='Разработка систем управления бизнесом, автоматизация и AI-агенты в Минске'")
         # og-image v2 -> v3: в JSON-LD меняется только поле "image" (тянется из ogImage)
         if kind == "JSON-LD" and "удалено=1, добавлено=1" in val:
             return True
@@ -327,7 +334,15 @@ def main():
                 d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "hugo.toml"],
                                    capture_output=True, text=True).stdout
                 changed = [l[1:].strip() for l in d.splitlines() if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
-                return changed == ['ogImage = "/img/og-office-admin-v2.png"', 'ogImage = "/img/og-office-admin-v3.png"']
+                # seo-shift: только title и [params] description; (ранее – ogImage v2->v3)
+                seo_shift = [
+                    'title = "Office-Admin – разработка систем управления бизнесом, автоматизация, IT в Минске"',
+                    'title = "Office-Admin – разработка систем управления бизнесом, автоматизация, AI в Минске"',
+                    'description = "Кастомная разработка систем управления бизнесом на территории заказчика, автоматизация процессов, SaaS и IT-обслуживание для бизнеса в Минске."',
+                    'description = "Кастомная разработка систем управления бизнесом на территории заказчика, автоматизация процессов, AI-агенты, SaaS и сопутствующие IT-услуги для бизнеса в Минске."',
+                ]
+                og_shift = ['ogImage = "/img/og-office-admin-v2.png"', 'ogImage = "/img/og-office-admin-v3.png"']
+                return changed == seo_shift or changed == og_shift
             except Exception:
                 return False
         # positioning: в футере 4 сопутствующие ссылки заменены на 4 основные
