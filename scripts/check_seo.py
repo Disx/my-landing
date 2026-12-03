@@ -4,6 +4,7 @@
 Usage: python3 scripts/check_seo.py [--hugo /path/to/hugo]
 """
 import argparse
+import ast
 import html.parser
 import json
 import os
@@ -260,6 +261,7 @@ def main():
         ia, ib = norm_internal(a["links"]), norm_internal(b["links"])
         if ia != ib:
             diffs.append((p, "INTERNAL LINKS", f"только в main={sorted(ia - ib)}; только в redesign={sorted(ib - ia)}"))
+            _ilsnap = (p, sorted(ia - ib), sorted(ib - ia))
         if a["imgs"] != b["imgs"]:
             diffs.append((p, "IMG ALT", f"main={a['imgs']} -> redesign={b['imgs']}"))
         if a["zone_hrefs"] != b["zone_hrefs"]:
@@ -314,8 +316,13 @@ def main():
         if kind == "JSON-LD" and "удалено=1, добавлено=1" in val:
             return True
         # og-image v2 -> v3: в hugo.toml меняется только строка ogImage
+        if kind == "BYTE-IDENT" and page == "data/services.yaml":
+            # positioning: добавлены поля tier и group (существующие поля и значения не менялись)
+            d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "data/services.yaml"],
+                               capture_output=True, text=True).stdout
+            removed = [l[1:].strip() for l in d.splitlines() if l.startswith("-") and not l.startswith("---")]
+            return removed == []  # ничего не удалено – только добавления
         if kind == "BYTE-IDENT" and page == "hugo.toml":
-            import subprocess
             try:
                 d = subprocess.run(["git", "-C", ROOT, "diff", "origin/main", "--", "hugo.toml"],
                                    capture_output=True, text=True).stdout
@@ -323,19 +330,31 @@ def main():
                 return changed == ['ogImage = "/img/og-office-admin-v2.png"', 'ogImage = "/img/og-office-admin-v3.png"']
             except Exception:
                 return False
-        # шаг 2: в футер добавлен логоблок – ссылка "/" (старый текстовый бренд ссылкой не был)
+        # positioning: в футере 4 сопутствующие ссылки заменены на 4 основные
+        # (затрагивает и зону футера, и общий набор внутренних ссылок каждой страницы)
+        old_links = {"/business-support/", "/office-wifi-setup/", "/server-maintenance/", "/data-backup/"}
+        new_links = {"/service-management-system/", "/n8n-automation/", "/ai-agents/", "/telegram-bots/"}
         if kind == "HREFS:footer" and val.startswith("main="):
-            import ast
             try:
                 left, right = val.split(" -> ", 1)
                 ma = ast.literal_eval(left[len("main="):])
                 rb = ast.literal_eval(right[len("redesign="):])
             except Exception:
                 return False
-            return set(rb) - set(ma) == {"/"} and not (set(ma) - set(rb))
+            if set(rb) - set(ma) == {"/"} and not (set(ma) - set(rb)):
+                # шаг 2 редизайна: в футер добавлен логоблок – ссылка "/"
+                return True
+            return set(ma) - set(rb) <= old_links and set(rb) - set(ma) <= new_links
+        if kind == "INTERNAL LINKS" and val.startswith("только в main="):
+            try:
+                left, right = val.split("; только в redesign=")
+                ma2 = ast.literal_eval(left[len("только в main="):])
+                rb2 = ast.literal_eval(right)
+            except Exception:
+                return False
+            return set(ma2) <= old_links and set(rb2) <= new_links
         # шаг 1: внешние Google Fonts (JetBrains Mono) заменены локальными preload
         if kind == "HEAD LINKS":
-            import ast
             try:
                 left, right = val.split(" -> ", 1)
                 ma = ast.literal_eval(left[len("main="):])
@@ -347,7 +366,6 @@ def main():
             removed_ok = all(("fonts.googleapis.com" in h or "fonts.gstatic.com" in h or "JetBrains+Mono" in h
                               or h == "/site.webmanifest")
                              for _, h in removed)
-            added_ok = all(h.startswith("/fonts/") for _, h in added)
             return bool(removed) and removed_ok and all(h.startswith("/fonts/") for _, h in added)
         return False
 

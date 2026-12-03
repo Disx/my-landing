@@ -1,0 +1,46 @@
+# Статьи по 6 сопутствующим темам (business-support, server-maintenance, office-wifi-setup, data-backup, information-security, workplace-support).
+# Эти статьи показываются на /blog/ ниже основных, в разделе «Сопутствующие темы».
+# slug = имя файла статьи в content/blog/ (совпадает с URL).
+
+# business-support (IT-аутсорсинг и абонентское обслуживание)
+- slug: 2026-06-25-shtatnyy-sistemnyy-administrator-ili-it-autsorsing-chto-vygo
+  topic: business-support
+- slug: 2026-07-07-priznaki-chto-ofisu-pora-peredat-it-na-autsorsing
+  topic: business-support
+- slug: 2026-07-14-skolko-stoit-prostoy-it-infrastruktury-i-kak-ego-izbezhat
+  topic: business-support
+- slug: 2026-07-26-it-obsluzhivaniya-chto-vklyucheno-i-pochemu-eto-vygodno
+  topic: business-support
+- slug: 2026-07-28-it-autsorsing-chto-proverit-v-dogovore-pered-podpisaniem
+  topic: business-support
+- slug: 2026-09-01-it-autsorsing-vygody-dlya-malogo-biznesa
+  topic: business-support
+- slug: 2026-10-09-it-autsorsing-v-minske-sistemnyy-administrator-dlya-vashego
+  topic: business-support
+
+# information-security (безопасность и вирусы)
+- slug: 2026-06-25-kak-zaschitit-ofis-ot-virusov-shifrovalschikov
+  topic: information-security
+- slug: 2026-09-22-kak-proverit-kompyuter-na-virusy-5-besplatnyh-sposobov
+  topic: information-security
+- slug: 2026-10-30-kak-udalit-virus-s-kompyutera-polnoe-rukovodstvo
+  topic: information-security
+- slug: 2026-11-13-chto-proverit-dlya-bazovoy-bezopasnosti-v-internete
+  topic: information-security
+
+# data-backup (резервное копирование)
+- slug: 2026-09-13-kak-ne-poteryat-vazhnye-dannye-prostoe-rezervnoe-kopirovanie
+  topic: data-backup
+- slug: rezervnoe-kopirovanie-v-ofise
+  topic: data-backup
+
+# server-maintenance (серверы)
+# - 2026-11-20-svoy-server-ili-oblako-vybor-dlya-biznesa: по решению владельца остаётся в основных статьях
+
+# office-wifi-setup (сети и Wi-Fi)
+- slug: 2026-09-15-ofisnyy-wi-fi-stabilnaya-set-bez-golovnoy-boli
+  topic: office-wifi-setup
+
+# workplace-support (рабочие места)
+- slug: 2026-08-11-kompyuter-ne-vklyuchaetsya-chto-delat-i-zachem-admin
+  topic: workplace-support
